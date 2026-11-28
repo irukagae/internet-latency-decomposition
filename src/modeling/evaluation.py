@@ -3,7 +3,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from ..feature_engineering import FEATURE_COLUMNS, require
 
-def evaluate(df, model, target, split):
+def evaluate(model, df, target, split):
     prediction = model.predict(df[FEATURE_COLUMNS])
     require(np.isfinite(prediction).all(), f"Non-finite {split} prediction")
 

@@ -1,0 +1,13 @@
+{
+  "input_sha256": {
+    "data\\features\\in\\features_2026_08_w2.csv": "f4ee5a7622eabc070dd19f2fc60efdad663a7c0a561038b6707bcaaf3f0782a3",
+    "data\\features\\in\\features_2026_08_w3.csv": "867db2d6f47bc787fd786b84c9ed398444d88a2bcc0999b8cb65b1854de5c4a4"
+  },
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.0",
+    "pandas": "3.0.4",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.5.3"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "model": "linear_regression",
+  "location": "sg",
+  "target": "rtt_mean",
+  "features": [
+    "packet_size",
+    "loc_sg",
+    "loc_in",
+    "proto_icmp",
+    "proto_udp",
+    "dst_8_8_8_8",
+    "dst_1_1_1_1",
+    "dst_94_140_14_14",
+    "dst_185_222_222_222",
+    "dst_45_11_45_11",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_weekend",
+    "bg_packet_count",
+    "bg_byte_volume",
+    "bg_mean_packet_len",
+    "bg_tcp_ratio",
+    "bg_udp_ratio",
+    "bg_icmp_ratio",
+    "bg_unique_hosts",
+    "bg_has_tcp",
+    "bg_tcp_win_mean",
+    "bg_tcp_win_min",
+    "bg_syn_ratio",
+    "bg_rst_ratio",
+    "passive_capture_present",
+    "bg_present"
+  ],
+  "weeks": {
+    "development": "2026_07_w2",
+    "test": "2026_07_w3"
+  },
+  "validation_fraction": 0.2,
+  "seed": 42,
+  "selection_settings": {
+    "fit_intercept": true
+  },
+  "final_settings": {
+    "fit_intercept": true
+  }
+}

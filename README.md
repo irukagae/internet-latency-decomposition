@@ -79,32 +79,63 @@ $$
 
 ```text
 internet-latency-decomposition/
-├── src/
-│ ├── collection/ # Data collection orchestration
-│ │ ├── probe/ # Protocol-specific packet builders
-│ │ │ ├── base.py # RTT measurement abstraction & ARP caching
-│ │ │ ├── icmp.py # ICMP Type 8 Echo Request builder
-│ │ │ ├── tcp.py # TCP SYN packet builder (Port 80/443)
-│ │ │ └── udp.py # UDP datagram builder (Port 33434)
-│ │ ├── capture/
-│ │ │ └── passive.py # Async background packet sniffing thread
-│ │ ├── experiment/
-│ │ │ └── runner.py # Active probing loop & structural synchronization
-│ │ └── persistence/
-│ │ └── csv_writer.py # Time-partitioned serialization logic
-│ ├── orchestrator.py # Main execution driver (Target/Size/Protocol sweeps)
-│ ├── preprocessing.py # Rolling feature extractors & Stage 1/2 data split pipeline
-│ ├── model.py # Hybrid residual training framework (LR + XGBoost cascaded loops)
-│ └── init.py
+├─ artifacts/  # Stores each training run’s fitted model, configuration
+│  └─ training/
+│     ├─ in_linear_regression_20261128T174802Z_79bfa8e1cb
+│     ├─ in_xgboost_20261128T174803Z_eaa864c866 
+│     ├─ sg_linear_regression_20261128T174800Z_3341ec7c7c  
+│     └─ sg_xgboost_20261128T174802Z_ca0727a37d 
+├─ configs/  # Model training configurations
+│  └─ training/
+│     ├─ experiment.json
+│     ├─ hybrid.json
+│     ├─ linear_regression.json
+│     └─ xgboost.json
 ├── data/
-│ ├── raw/ # Time-partitioned CSV logs from active & passive loops
-│ ├── processed/ # Extracted features, scaled matrices, and isolated residuals
-│ └── registry/ # Keeps the record of which dataset has been preprocessed
-├── logs/ # Logs of preprocessing are maintained here
-├── notebooks/ # Jupyter notebooks for cross-country EDA & GMM clustering
-├── notes/ # In-depth architectural & protocol analysis notes
-├── requirements.txt # Project dependency manifest
-└── README.md # System documentation                  
+│  ├── features/  # Feature engineered data that will used for model training
+│  ├── raw/  # Time-partitioned CSV logs from active & passive loops
+│  ├── processed/  # Extracted features, scaled matrices, and isolated residuals
+│  └── registry/  # Keeps the record of which dataset has been preprocessed
+├── logs/  # Logs of preprocessing, feature engineering, model training are maintained here
+├─ LICENSE
+├─ notebooks/  # Jupyter notebooks for cross-country EDA
+├─ notes/  # In-depth architectural & protocol analysis notes  
+├─ README.md  # System documentation
+├─ requirements.txt  # Project dependency manifest
+├─ results/
+│  ├─ comparisons/  # Comparison of baseline models' result
+│  └─ floor_validation/  # Validation prediction of stage 1 hybrid model
+└─ src/
+   ├─ collection/  # Data collection orchestration
+   │  ├─ capture/
+   │  │  └─ passive.py  # Async background packet sniffing thread
+   │  ├─ experiment/
+   │  │  └─ runner.py  # Active probing loop & structural synchronization
+   │  ├─ persistence/
+   │  │  └─ csv_writer.py  # Time-partitioned serialization logic
+   │  └─ probe/  # Protocol-specific packet builders
+   │     ├─ base.py
+   │     ├─ icmp.py
+   │     ├─ tcp.py
+   │     └─ udp.py
+   ├─ feature_engineering.py
+   ├─ modeling/
+   │  ├─ baselines/
+   │  │  ├─ linear_regression.py
+   │  │  └─ xg_boost.py
+   │  ├─ compare.py
+   │  ├─ data.py
+   │  ├─ evaluation.py
+   │  ├─ hybrid/
+   │  │  ├─ physical.py
+   │  │  └─ __init__.py
+   │  ├─ persistence.py
+   │  ├─ splits.py
+   │  └─ train.py
+   ├─ orchestrator.py  # Main execution driver (Target/Size/Protocol sweeps)
+   ├─ preprocessing.py  # Rolling feature extractors & Stage 1/2 data split pipeline
+   └─ __init__.py
+ 
 ```
 
 ---
@@ -116,7 +147,7 @@ internet-latency-decomposition/
 
 This project performs a comparative geographical network study between Singapore (dense, low-propagation, tier-1 architecture) and India (geographically distributed, high-variance routing paths).
 
-### Phase 1: High-Fidelity Data Collection (Current Status)
+### Phase 1: High-Fidelity Data Collection
 
 Run multi-week sweeps across 5 major global anycast DNS resolvers (8.8.8.8, 1.1.1.1, 9.9.9.9, OpenDNS, CleanBrowsing).
 
@@ -132,7 +163,7 @@ Implement cyclic feature mapping (sine/cosine transformations) for time-of-day f
 
 Extract temporal rolling windows from passive captures (e.g., historical packet frequency) as structural context for Stage 2.
 
-### Phase 3: Hybrid Architecture Training & Evaluation (Weeks 3–5)
+### Phase 3: Hybrid Architecture Training & Evaluation (Weeks 3–5, Current Status)
 
 Implement Stage 1 Quantile Regression to fit the lower bounding envelope of the packet sweeps, isolating physical propagation limits without congestion interference.
 
@@ -142,8 +173,6 @@ Validate the performance improvements of the Hybrid Cascade against isolated sta
 
 ### Phase 4: Comparative Cross-Country Analysis & Paper Compilation (Weeks 6+)
 
-Train Gaussian Mixture Models (GMMs) on isolated residuals to extract and map distinct routing states and congestion fingerprints between India and Singapore.
-
 Document structural anomalies (e.g., Anycast routing updates tracked by packet TTL changes vs. localized bufferbloat).
 
 Compile findings into a comprehensive academic research paper outlining the efficiency of domain-informed hybrid machine learning configurations over standard black-box architectures.
@@ -152,15 +181,16 @@ Compile findings into a comprehensive academic research paper outlining the effi
 
 ## 📊 Current Status & Preliminary Results
 
-> _This section is a placeholder — update it as results come in._
+> _Last updated: 29 November 2026._
 
-- ✅ Data collection pipeline (probes + passive capture): implemented
-- ✅ Preprocessing pipeline (Stage 1/2 split, cyclic time features): implemented
-- ✅ Feature Engineering & Baseline Extrapolation: implemented
-- ⏳ Hybrid model training & evaluation: not yet started
-- ⏳ Cross-country GMM analysis: not yet started
+- ✅ Data collection and preprocessing: completed for the current Singapore and India datasets
+- ✅ Feature engineering: one experiment-level feature CSV generated per location and week
+- ✅ Standalone linear regression and XGBoost: trained on week 2 and evaluated on week 3 at both locations
+- ✅ Hybrid Stage 1: fitted and validated the 10th-percentile RTT floor on week 2 (pinball loss: 1.095 ms for Singapore and 1.128 ms for India)
+- ⏳ Hybrid Stage 2: residual XGBoost training and held-out evaluation of the combined model are pending
 
-Once Phase 3 evaluation is complete, this section will include RMSE/MAE comparisons between the Hybrid Cascade, Pure Linear Regression, and Pure XGBoost baselines.
+XGBoost had the lower test MAE in Singapore (21.75 ms) and India (18.90 ms). Linear regression had the lower RMSE in Singapore (40.20 ms), while XGBoost had the lower RMSE in India (37.78 ms).
+
 
 ---
 
@@ -212,3 +242,32 @@ python src/feature_engineering.py
 The pipeline combines active probe statistics and passive background-traffic features using `experiment_id`, producing one row per
 experiment. It adds cyclic local-time features and categorical encodings, excludes unreliable TCP probe measurements, and validates the
 resulting feature tables.
+
+---
+
+### Running Baseline Training
+
+After feature engineering, activate the project environment and run the following commands from the repository root:
+
+```bash
+python -m pip install xgboost
+python -m src.modeling.train
+```
+
+This trains standalone linear regression and XGBoost models for Singapore and India. Each model estimates `rtt_mean`. Week 2 supplies the chronological training and validation splits, and week 3 supplies the held-out test experiments.
+
+Each run saves its fitted model, metrics, predictions, and split assignments under `artifacts/training/<run_id>/`. The comparison for both models is written to `results/comparisons/<comparison_id>/model_comparison.csv`.
+
+---
+
+### Running Hybrid Training: Stage 1 (Delay Floor)
+
+In `configs/training/hybrid.json`, set `baseline_runs.sg` and `baseline_runs.in` to the corresponding linear regression run directory names from `artifacts/training/`. Each name must point to a run containing `split_assignments.csv`.
+
+```bash
+python -m src.modeling.hybrid.physical
+```
+
+This fits a separate 10th-percentile linear regression for each location and validates it on the same week 2 experiments used for baseline validation. The command prints the validation pinball loss and writes `validation_predictions.csv`, `validation_summary.csv`, and `by_target.csv` under `results/floor_validation/<run_id>/`.
+
+Stage 2 will train XGBoost on the observed excess above the estimated floor. Training and evaluation of the combined hybrid model are pending.

@@ -1,0 +1,5 @@
+location,protocol,experiments,median_floor_ms,below_fraction,tied_fraction,negative_floors,experiments_with_zero_probes
+in,icmp,131,121.833333333052,0.03816793893129771,0.0,0,54
+in,udp,60,123.15238095277002,0.0,0.0,0,12
+sg,icmp,162,13.599999997920044,0.08024691358024691,0.0,0,90
+sg,udp,162,17.966666664384924,0.09876543209876543,0.0,0,45

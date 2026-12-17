@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "n": 191,
+    "mae_ms": 8.38459781351403,
+    "rmse_ms": 13.064743591665259,
+    "r2": 0.9772874182027086,
+    "negative_prediction": 0
+  },
+  "test": {
+    "n": 1035,
+    "mae_ms": 20.438840827478817,
+    "rmse_ms": 39.755737254172864,
+    "r2": 0.7633787064144626,
+    "negative_prediction": 0
+  },
+  "validation_floor_only": {
+    "n": 191,
+    "mae_ms": 11.153078862669146,
+    "rmse_ms": 17.1223819889109,
+    "r2": 0.960988460750414,
+    "negative_prediction": 0
+  },
+  "test_floor_only": {
+    "n": 1035,
+    "mae_ms": 22.922924793625487,
+    "rmse_ms": 41.54934565919714,
+    "r2": 0.7415464045065261,
+    "negative_prediction": 0
+  }
+}
